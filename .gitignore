@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Generated files
+dist/
+outputs/
+
+# Restricted data: competition and PhysioNet files must never be committed
+data/raw/
+*.dicom
+*.dcm
+annotations_*.csv
+image_labels_*.csv
+
+# Secrets
+.env
+knowledge_base

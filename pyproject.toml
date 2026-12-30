@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boxtrust"
+version = "0.1.0"
+description = "Does a drawn box make a chest X-ray claim more trustworthy?"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.0", "pillow", "pydicom>=2.4", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+# 4.51.3 is the last transformers version tested by the MAIRA-2 authors.
+maira2 = ["torch", "transformers==4.51.3", "accelerate", "sentencepiece", "protobuf", "bitsandbytes",
+          "pylibjpeg", "pylibjpeg-libjpeg", "pylibjpeg-openjpeg"]
+dev = ["pytest", "ruff", "nbformat"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "--strict-markers -m 'not network'"
+markers = ["network: downloads a public tokenizer (run with: pytest -m network)"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests", "scripts"]
+extend-exclude = ["pilot"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["B905", "E501"]  # zip over a fixed number of figure panels; the install line is long

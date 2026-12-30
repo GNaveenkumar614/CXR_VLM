@@ -1,0 +1,26 @@
+# MAIRA-2 pilot on the VinBigData training images.
+# Every key is required and unknown keys are rejected, so this file is the full description of a run.
+name: pilot
+seed: 2026
+
+sample:
+  per_finding: 25        # images per finding that at least two of three readers marked
+  n_normal: 65           # images that all three readers called normal
+
+model:
+  id: microsoft/maira-2
+  revision: null         # null = latest; the exact commit is saved in every record
+  load_in_8bit: false    # true is a different experimental condition and must be reported as such
+  report_max_new_tokens: 450
+  locate_max_new_tokens: 150
+
+questions:
+  n_absent: 2            # direct questions per image about findings that no reader marked
+
+run:
+  max_hours: 8.0         # stop cleanly before Kaggle ends the session
+  stop_after_initial_failures: 3
+
+gate:                    # pilot rule: continue if enough findings have enough claims of both kinds
+  min_claims: 10
+  min_findings: 4
