@@ -15,7 +15,6 @@ plan and agreed decisions are in `knowledge_base/CXR_VLM_Project_Update_v2.docx`
 | `knowledge_base/` | Project brief, update document and reference papers |
 | `src/boxtrust/` | All project logic, as an installable package |
 | `notebooks/` | Kaggle notebooks that call the package and contain no logic of their own |
-| `scripts/` | Command-line helpers |
 | `tests/` | Automated tests, in the same layout as `src/boxtrust/` |
 | `pilot/` | Original pilot code. Kept until the run started with it is finished, then removed |
 
@@ -34,19 +33,20 @@ The tests use made-up X-rays and a stand-in model. Tests of the MAIRA-2 adapter 
 
 ## Run the pilot on Kaggle
 
-1. Run `python scripts/build_kaggle_bundle.py`. Upload `dist/boxtrust_bundle.zip` as a **private** Kaggle dataset.
+1. Push your changes. The notebook clones this repository, so Kaggle runs the code that is on GitHub.
 2. Join the [VinBigData competition](https://www.kaggle.com/competitions/vinbigdata-chest-xray-abnormalities-detection)
    and accept the [MAIRA-2 terms](https://huggingface.co/microsoft/maira-2) on Hugging Face.
 3. Import `notebooks/01_maira2_pilot.ipynb` into Kaggle and keep it **private**.
-4. Add two inputs: the competition and your bundle dataset. Choose the accelerator *GPU T4 x2* and turn the internet on.
+4. Add the competition as an input. Choose the accelerator *GPU T4 x2* and turn the internet on.
 5. Under *Add-ons → Secrets*, add a Hugging Face read token named `HF_TOKEN`.
 6. Run all cells. Results are saved after every image in `/kaggle/working/maira2_records.jsonl`. To continue after a
    stopped session, put that file back in the same place and run again.
 
-After changing the code or a config, build the bundle again and upload it as a new version of the dataset.
+After changing the code or a config, push it and restart the Kaggle session. For a run that will be reported, set
+`REVISION` in the first cell to a commit hash.
 
 ## Rules
 
-- Competition images may not be shared: keep notebooks and their figures private, and never commit data.
+- Competition images may not be shared, and this repository is public. Never commit data or a notebook with its outputs.
 - PhysioNet data is for the approved person only.
 - Images in `pilot_image_ids.csv` must never be used in a final test.

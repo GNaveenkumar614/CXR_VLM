@@ -26,7 +26,7 @@ markers = ["network: downloads a public tokenizer (run with: pytest -m network)"
 
 [tool.ruff]
 line-length = 120
-src = ["src", "tests", "scripts"]
+src = ["src", "tests"]
 extend-exclude = ["pilot"]
 
 [tool.ruff.lint]

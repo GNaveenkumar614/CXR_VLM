@@ -41,8 +41,8 @@ only. They must never be used as a trust signal, because they would not exist in
 **The box check allows one pixel.** `Maira2.check_box_conversion` compares our conversion with Microsoft's, which
 rounds to whole pixels. The tests confirm that swapped axes, an ignored crop and a three-pixel shift still fail.
 
-**The notebook is thin.** Kaggle gets the same package that the tests cover, as a zip file. Code pasted into a notebook
-would drift away from the tested version.
+**The notebook is thin.** It clones the repository and installs the package, so Kaggle runs the same code that the tests
+cover. Code pasted into a notebook would drift away from the tested version.
 
 **Left out on purpose:** a command-line interface, a plugin system, experiment-tracking services and a workflow engine.
 One researcher running a few experiments does not need them.
